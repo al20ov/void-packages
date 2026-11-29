@@ -1,0 +1,42 @@
+# Template file for 'shader-slang'
+pkgname=shader-slang
+version=2026.23
+revision=1
+build_style=cmake
+configure_args="-DSLANG_ENABLE_CUDA=OFF -DSLANG_ENABLE_OPTIX=OFF
+ -DSLANG_ENABLE_AFTERMATH=OFF -DSLANG_ENABLE_SLANG_RHI=OFF
+ -DSLANG_ENABLE_DXIL=OFF -DSLANG_ENABLE_EXAMPLES=OFF
+ -DSLANG_ENABLE_SLANG_PROXY=OFF -DSLANG_ENABLE_TESTS=OFF
+ -DSLANG_USE_SYSTEM_MINIZ=ON -DSLANG_USE_SYSTEM_LZ4=ON
+ -DSLANG_USE_SYSTEM_VULKAN_HEADERS=ON -DSLANG_USE_SYSTEM_SPIRV_HEADERS=ON
+ -DSLANG_USE_SYSTEM_UNORDERED_DENSE=ON -DSLANG_USE_SYSTEM_SPIRV_TOOLS=ON
+ -DSLANG_USE_SYSTEM_GLSLANG=ON -DSLANG_SLANG_LLVM_FLAVOR=DISABLE
+ -DSLANG_INSTALL_USER_SKILLS=OFF -DSLANG_USE_SYSTEM_CMARK=ON
+ -DSLANG_USE_SYSTEM_FAST_FLOAT=ON -DSLANG_USE_SYSTEM_LUA=ON"
+hostmakedepends="pkg-config"
+makedepends="glslang-devel Vulkan-Headers SPIRV-Headers SPIRV-Tools-devel
+ zlib-devel miniz-devel liblz4-devel cmark-gfm-devel unordered_dense fast_float
+ lua54-devel"
+short_desc="Shading language and compiler"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="Apache-2.0 WITH LLVM-exception"
+homepage="https://shader-slang.org/"
+distfiles="https://github.com/shader-slang/slang/archive/refs/tags/v${version}.tar.gz"
+checksum=5d6dad189abff49ecd0a8a507bff54d1a4550e5a00ac77f04bdff72111b3e92b
+
+do_install() {
+	vmove
+}
+
+# masterdir-x86_64/destdir/shader-slang-2026.23/
+# └── usr
+#     ├── bin
+#     │   ├── slangd
+#     │   └── slangi
+#     ├── lib
+#     │   ├── libgfx.so -> libgfx.so.0.2026.23
+#     │   ├── libgfx.so.0.2026.23
+#     │   ├── libslang-glslang-2026.23.so
+#     │   ├── libslang-rt.so -> libslang-rt.so.0.2026.23
+#     │   └── libslang-rt.so.0.2026.23
+#     └── lib64 -> lib

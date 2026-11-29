@@ -1,0 +1,28 @@
+# Template file for 'miniz'
+pkgname=miniz
+version=3.1.2
+revision=1
+build_style=cmake
+configure_args="-DBUILD_SHARED_LIBS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF"
+short_desc="Single C source file zlib-replacement library"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="MIT"
+homepage="https://github.com/richgel999/miniz"
+distfiles="https://github.com/richgel999/miniz/archive/refs/tags/${version}.tar.gz"
+checksum=98468f8924934b723276680f85238b6c78bf1f8b49b4459cc9b7214a20e2e9fb
+
+post_install() {
+	vlicense LICENSE
+}
+
+miniz-devel_package() {
+	short_desc+=" - development files"
+	depends="${sourcepkg}>=${version}_${revision}"
+
+	pkg_install() {
+		vmove usr/include
+		vmove "usr/lib/libminiz.so"
+		vmove "usr/lib/pkgconfig"
+		vmove "usr/lib/cmake"
+	}
+}

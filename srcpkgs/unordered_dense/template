@@ -1,0 +1,15 @@
+# Template file for 'unordered_dense'
+pkgname=unordered_dense
+version=5.3.3
+revision=1
+build_style=cmake
+short_desc="Fast and densely stored hashmap and hashset"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="MIT"
+homepage="https://github.com/martinus/unordered_dense"
+distfiles="https://github.com/martinus/unordered_dense/archive/refs/tags/v${version}.tar.gz"
+checksum=862605ef21424c6c92881aac4cf8f09c3abd91c80588446c83892583228eca67
+
+post_install() {
+	vlicense LICENSE
+}
