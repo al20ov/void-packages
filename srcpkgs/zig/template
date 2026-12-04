@@ -1,24 +1,86 @@
 # Template file for 'zig'
 pkgname=zig
-version=0.13.0
+version=0.17.1
 revision=1
-archs="x86_64* aarch64*"
+_llvmver=22
 build_style=cmake
-configure_args="-DZIG_TARGET_MCPU=baseline"
-make_cmd=make
-# we add xml2, zstd, zlib and ncurses
-# because our lld is static-only and requires those to work
-makedepends="clang18-devel llvm18-devel lld18-devel libxml2-devel libzstd-devel ncurses-devel zlib-devel"
+configure_args="-DCMAKE_INSTALL_PREFIX=../zig-out
+ -DCMAKE_PREFIX_PATH=/usr/lib/llvm/${_llvmver} -DZIG_SYSTEM_LIBCXX=stdc++"
+make_build_target="zigcpp"
+hostmakedepends="zig-bootstrap llvm${_llvmver}"
+makedepends="llvm${_llvmver}-devel clang${_llvmver}-devel lld${_llvmver}-devel
+ zlib-devel libzstd-devel libxml2-devel"
 short_desc="Programming language designed for robustness, optimality, and clarity"
 maintainer="Orphaned <orphan@voidlinux.org>"
 license="MIT"
 homepage="https://ziglang.org"
 distfiles="https://ziglang.org/download/${version}/zig-${version}.tar.xz"
-checksum=06c73596beeccb71cc073805bdb9c0e05764128f16478fa53bf17dfabc1d4318
-nopie=yes
-nocross=yes
+checksum=1e89bf06610b769a8c77676c6c8d54b093a0db60f4891f2f91014829012f0e24
 
-export CMAKE_GENERATOR="Unix Makefiles"
+case "$XBPS_TARGET_MACHINE" in
+	x86_64*)
+		_dist_arch="x86_64-linux"
+		_dist_suffix=""
+		_cpu="baseline"
+		;;
+	i686*)
+		_dist_arch="x86-linux"
+		_dist_suffix=""
+		_cpu="pentium4"
+		;;
+	armv6l*)
+		_dist_arch="arm-linux"
+		_dist_suffix="eabihf" # hard float
+		_cpu="arm1176jzf_s"
+		;;
+	armv7l*)
+		_dist_arch="arm-linux"
+		_dist_suffix="eabihf" # hard float
+		_cpu="baseline"
+		;;
+	aarch64*)
+		_dist_arch="aarch64-linux"
+		_dist_suffix=""
+		_cpu="baseline"
+		;;
+esac
+
+case "$XBPS_LIBC" in
+	glibc)
+		_dist_libc="gnu"
+		;;
+	musl)
+		_dist_libc="musl"
+		;;
+esac
+
+# let the cmake build-style do_build compile zigcpp first, then do a zig build
+# in post_build, not ideal but okay
+post_build() {
+	/usr/bin/zig build \
+		--zig-lib=lib \
+		-p zig-out \
+		--search-prefix "/usr/lib/llvm/${_llvmver}" \
+		--sysroot "${XBPS_CROSS_BASE}" \
+		-Dno-langref \
+		-Denable-llvm \
+		-Dpie \
+		-Dconfig_h="build/config.h" \
+		-Dtarget="${_dist_arch}-${_dist_libc}${_dist_suffix}" \
+		-Dcpu="${_cpu}" \
+		-Dversion-string=$version
+}
+
+do_install() {
+	vmkdir usr/lib/zig
+	vcopy zig-out/lib/* usr/lib/zig
+
+	vmkdir usr/bin
+	vbin zig-out/bin/zig
+
+	vmkdir usr/share/doc/zig
+	vcopy zig-out/doc/* usr/share/doc/zig
+}
 
 post_install() {
 	vlicense LICENSE
