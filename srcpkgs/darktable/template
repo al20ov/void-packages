@@ -1,20 +1,26 @@
 # Template file for 'darktable'
 pkgname=darktable
-version=5.6.2
-revision=3
+version=2026.12.18
+revision=1
+_darktable_commit=2dfd6bb7ca5f36bd78755192a71b6a07188ac552
+_rawspeed_commit=74821c0a2d78731a081d469a9950ffbb3322a112
+_libxcf_commit=64efecf63ddd952ccf654e479714aaae6f8c5986
+_whereami_commit=e07bc35ecd92ee4c3ac71cf0fb6b01132bfa50de
+_lua_scripts_commit=0525bf8cad61b84a440122be329291f7215cdef5
 # upstream only supports these archs:
 archs="x86_64* aarch64* ppc64le*"
 build_style=cmake
 # this makes sure to use -march=generic and -msse3
 configure_args="-DBINARY_PACKAGE_BUILD=ON -DBUILD_NOISE_TOOLS=ON
- -DRAWSPEED_ENABLE_LTO=ON -DUSE_GMIC=OFF"
+ -DRAWSPEED_ENABLE_LTO=ON -DUSE_GMIC=OFF -DDONT_USE_INTERNAL_LIBRAW=ON"
 hostmakedepends="pkg-config intltool libxslt-devel desktop-file-utils"
 makedepends="gtk+3-devel glib-devel exiv2-devel libxslt-devel
  dbus-glib-devel libcurl-devel libgphoto2-devel libwebp-devel
  lensfun-devel sqlite-devel librsvg-devel lua54-devel json-glib-devel
  libgomp-devel libopenjpeg2-devel libopenexr-devel libgraphicsmagick-devel
  libsecret-devel pugixml-devel libosmgpsmap-devel colord-gtk-devel
- libheif-devel portmidi-devel libjxl-devel potrace-devel
+ libheif-devel portmidi-devel libjxl-devel potrace-devel libarchive-devel
+ libraw-devel OpenCL-Headers
  $(vopt_if avif libavif-devel) $(vopt_if sdl2 SDL2-devel)"
 depends="adwaita-icon-theme"
 short_desc="Virtual lighttable and darkroom for photographers"
@@ -22,8 +28,17 @@ maintainer="lemmi <lemmi@nerd2nerd.org>"
 license="GPL-3.0-or-later"
 homepage="https://www.darktable.org/"
 changelog="https://github.com/darktable-org/darktable/releases"
-distfiles="https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz"
-checksum=d2da92c670401d350b576431f21e58bee40348e1f5078201a8a1b8c270585834
+distfiles="https://github.com/darktable-org/darktable/archive/${_darktable_commit}.tar.gz
+ https://github.com/darktable-org/rawspeed/archive/${_rawspeed_commit}.tar.gz>rawspeed.tar.gz
+ https://github.com/houz/libxcf/archive/${_libxcf_commit}.tar.gz>libxcf.tar.gz
+ https://github.com/gpakosz/whereami/archive/${_whereami_commit}.tar.gz>whereami.tar.gz
+ https://github.com/darktable-org/lua-scripts/archive/${_lua_scripts_commit}.tar.gz>lua-scripts.tar.gz"
+checksum="6732f373bf2645c5e51668e771ef198b118828c7307a62feb6773b10d6da808e
+ 1e644eb29888f7b127883117b6b6f7ec0d445fa4e4c6cb9c6474bf288d5a28be
+ c7f51c387729f22534b953740ae6d1a5096e24688aeb640c08bf9cf25f169e2b
+ 57fa59e0c8ddb80849c8ee7e35b446f8449cdcd9186a9c716e4c1b64e9cc4480
+ 995541e17b3cd351734b7da1199b1beb65304a323d0a86daa1697da26bf84bf0"
+skip_extraction="rawspeed.tar.gz libxcf.tar.gz whereami.tar.gz lua-scripts.tar.gz"
 
 build_options="avif sdl2"
 build_options_default="avif sdl2"
@@ -31,3 +46,10 @@ build_options_default="avif sdl2"
 case "${XBPS_TARGET_MACHINE}" in
 	*-musl) configure_args+=" -DUSE_OPENMP=OFF";;
 esac
+
+post_extract() {
+	vsrcextract -C src/external/rawspeed rawspeed.tar.gz
+	vsrcextract -C src/external/libxcf libxcf.tar.gz
+	vsrcextract -C src/external/whereami whereami.tar.gz
+	vsrcextract -C src/external/lua-scripts lua-scripts.tar.gz
+}
