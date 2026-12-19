@@ -1,0 +1,18 @@
+# Template file for 'aws-cli-v2'
+pkgname=aws-cli-v2
+version=2.44.5
+revision=1
+build_style=gnu-configure
+hostmakedepends="python python3-pip python3-flit_core python3-colorama
+ python3-docutils python3-ruamel.yaml python3-ruamel.yaml.clib
+ python3-prompt_toolkit python3-distro python3-dateutil python3-urllib3
+ python3-jmespath python3-awscrt"
+short_desc="Universal command line interface for AWS"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="Apache-2.0"
+homepage="https://aws.amazon.com/cli/"
+changelog="https://raw.githubusercontent.com/aws/aws-cli/refs/heads/v2/CHANGELOG.rst"
+distfiles="https://github.com/aws/aws-cli/archive/refs/tags/${version}.tar.gz"
+checksum=7fc20181bac0d321722cfb086567770ee5487394e381426df44e5db51130d1ad
+python_version=3
+conflicts="aws-cli>=0"
