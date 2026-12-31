@@ -1,0 +1,13 @@
+# Template file for 'glaze'
+pkgname=glaze
+version=9.1.0
+revision=1
+build_style=cmake
+configure_args="-Dglaze_ENABLE_FUZZING=OFF -Dglaze_DEVELOPER_MODE=OFF"
+makedepends="boost-devel-minimal eigen openssl-devel"
+short_desc="Fast, in memory, serialization, reflection, and RPC library for C++"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="MIT"
+homepage="https://stephenberry.github.io/glaze/"
+distfiles="https://github.com/stephenberry/glaze/archive/refs/tags/v${version}.tar.gz"
+checksum=55f8a675397c505f9bee6c160e1c26b0085868f185d04d7a7727531fdbff4bd4
