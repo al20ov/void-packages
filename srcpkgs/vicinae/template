@@ -1,0 +1,14 @@
+# Template file for 'vicinae'
+pkgname=vicinae
+version=0.31.3
+revision=1
+build_style=cmake
+configure_args="-DUSE_SYSTEM_GLAZE=ON -DVICINAE_GIT_TAG=v${version} -DINSTALL_NODE_MODULES=OFF -DBUILD_SHARED_LIBS=OFF -DPREFER_STATIC_LIBS=ON"
+hostmakedepends="qtkeychain-qt6"
+makedepends="qt6-base-devel layer-shell-qt-devel qt6-declarative-devel glaze cmark-gfm-devel"
+short_desc="Focused launcher for your desktop"
+maintainer="al20ov <nicolas.antauf@gmail.com>"
+license="GPL-3.0-only"
+homepage="https://vicinae.com/"
+distfiles="https://github.com/vicinaehq/vicinae/archive/refs/tags/v${version}.tar.gz"
+checksum=708e1222082bc525cdb249b3c647cb27615fbc4bcd2a0b26d3d05956fd0f241b
